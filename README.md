@@ -24,7 +24,9 @@ The public CV is generated from `public/cv.html` with `npm run cv:pdf`. The sour
 
 Pushes to `main` build the site and deploy it to GitHub Pages using the workflow in `.github/workflows/pages.yml`. The build sets the repository subpath as Vite's base URL so the site and CV PDF work on project Pages.
 
-Live site: <https://diimchikk.github.io/dmytro-khokhlov-portfolio/>
+Live site: [Dmytro Khokhlov — Engineering Portfolio](https://diimchikk.github.io/dmytro-khokhlov-portfolio/)
+
+If needed, you can also start the Pages workflow manually from the repository's Actions tab.
 
 ## Experience attribution
 
