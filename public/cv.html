@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dmytro Khokhlov — backend and full-stack engineer CV." />
+    <title>Dmytro Khokhlov — CV</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: #1b2922; background: #e9eee9; font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.4; }
+      .cv-sheet { width: 210mm; min-height: 297mm; margin: 20px auto; padding: 12mm 13mm 11mm; background: #fff; box-shadow: 0 15px 50px rgb(22 37 29 / 12%); }
+      .cv-header { display: flex; justify-content: space-between; gap: 12mm; padding-bottom: 6mm; border-bottom: 1.4pt solid #176a54; }
+      .cv-kicker, .section-kicker { color: #176a54; font-family: Consolas, monospace; font-size: 7pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 2mm 0 1mm; font-size: 27pt; line-height: 1; letter-spacing: -.055em; }
+      .cv-title { color: #4a5b51; font-size: 11pt; font-weight: 600; }
+      .cv-links { display: grid; align-content: end; justify-items: end; gap: 1.3mm; color: #405248; font-size: 7.5pt; text-align: right; }
+      a { color: inherit; text-decoration: none; }
+      .cv-links a { border-bottom: .4pt solid #b8c5bc; }
+      .profile { display: grid; grid-template-columns: 31mm 1fr; gap: 5mm; padding: 5mm 0; border-bottom: .6pt solid #d6dfd8; }
+      .profile p:last-child { color: #405148; font-size: 8.5pt; line-height: 1.48; }
+      h2 { margin: 0 0 3mm; font-size: 11pt; letter-spacing: -.02em; }
+      .resume-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(45mm, .82fr); gap: 9mm; padding-top: 5mm; }
+      .experience-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .experience-heading .section-kicker { font-size: 6pt; }
+      .role { padding: 3mm 0 3.2mm 3.5mm; border-left: 1.2pt solid #176a54; border-top: .55pt solid #d6dfd8; break-inside: avoid; }
+      .role:first-of-type { border-top: 0; }
+      .role-header { display: flex; align-items: start; justify-content: space-between; gap: 7px; }
+      .role h3 { margin: 0; font-size: 9.5pt; line-height: 1.2; }
+      .period { flex: 0 0 auto; color: #687970; font-family: Consolas, monospace; font-size: 6.4pt; text-align: right; }
+      .company-line { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 1mm; color: #176a54; font-size: 7.5pt; }
+      .company-line strong { font-weight: 700; }
+      .company-line span { color: #63736a; }
+      .role ul { display: grid; gap: 1mm; margin: 2mm 0 0; padding-left: 3.6mm; color: #405148; font-size: 7.55pt; line-height: 1.38; }
+      .role li::marker { color: #176a54; }
+      .side-section { margin-bottom: 5mm; padding-bottom: 4mm; border-bottom: .55pt solid #d6dfd8; break-inside: avoid; }
+      .side-section:last-child { border-bottom: 0; }
+      .side-section h2 { margin-bottom: 2.5mm; }
+      .skill-group { margin-bottom: 2.5mm; }
+      .skill-group strong { display: block; margin-bottom: .7mm; color: #176a54; font-family: Consolas, monospace; font-size: 6.3pt; letter-spacing: .04em; text-transform: uppercase; }
+      .skill-group p, .side-section p, .side-section li { color: #405148; font-size: 7.4pt; line-height: 1.42; }
+      .side-section ul { display: grid; gap: 1mm; margin: 0; padding-left: 3.3mm; }
+      .education { display: grid; gap: 1mm; }
+      .education strong { font-size: 8pt; }
+      .education span { color: #596a60; font-size: 7.2pt; }
+      .cv-foot { display: flex; justify-content: space-between; margin-top: 4mm; padding-top: 2.5mm; border-top: .55pt solid #d6dfd8; color: #718078; font-family: Consolas, monospace; font-size: 6.3pt; }
+      @media screen and (max-width: 760px) {
+        body { background: #fff; }
+        .cv-sheet { width: 100%; min-height: 100vh; margin: 0; padding: 25px 22px; box-shadow: none; }
+        .cv-header { flex-direction: column; gap: 15px; }
+        .cv-links { justify-items: start; text-align: left; }
+        .profile { grid-template-columns: 1fr; gap: 8px; }
+        .resume-grid { grid-template-columns: 1fr; gap: 8mm; }
+      }
+      @media print {
+        body { width: 210mm; min-height: 297mm; background: #fff; font-size: 8.6pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .cv-sheet { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+        a { color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cv-sheet">
+      <header class="cv-header">
+        <div>
+          <p class="cv-kicker">Backend / Full-stack engineer</p>
+          <h1>Dmytro Khokhlov</h1>
+          <p class="cv-title">FinTech · Blockchain · AI · SaaS</p>
+        </div>
+        <address class="cv-links" aria-label="Contact links">
+          <span>Vilnius, Lithuania</span>
+          <a href="mailto:diimahohlovv@gmail.com">diimahohlovv@gmail.com</a>
+          <a href="https://github.com/diimchikk">github.com/diimchikk</a>
+          <a href="https://www.linkedin.com/in/dmytro-khokhlov/">linkedin.com/in/dmytro-khokhlov</a>
+        </address>
+      </header>
+
+      <section class="profile" aria-labelledby="profile-title">
+        <h2 id="profile-title">Profile</h2>
+        <p>Backend-leaning full-stack engineer with 4.5+ years building payment infrastructure, trading services, and SaaS products. Focused on reliable data flows, third-party integrations, and service boundaries teams can operate with confidence.</p>
+      </section>
+
+      <div class="resume-grid">
+        <section class="experience" aria-labelledby="experience-title">
+          <div class="experience-heading">
+            <h2 id="experience-title">Experience</h2>
+            <span class="section-kicker">Selected contributions</span>
+          </div>
+
+          <article class="role" data-cv-employer="Evoverse">
+            <header class="role-header">
+              <div><h3>Backend Developer</h3><p class="company-line"><strong>Evoverse</strong><span>iGaming platform & partner tooling</span></p></div>
+              <p class="period">Apr 2025 — Dec 2026</p>
+            </header>
+            <ul>
+              <li>Built backend flows for a transactional ledger, audit trail, payment orchestration, and integrations with 6+ crypto providers.</li>
+              <li>Delivered admin analytics with 15+ metrics and a Partner SDK with centralized feature management used across 3+ partner apps.</li>
+              <li>Guided two junior developers and improved transaction synchronization and progress visibility across partner apps.</li>
+            </ul>
+          </article>
+
+          <article class="role" data-cv-employer="Digwex">
+            <header class="role-header">
+              <div><h3>Full-stack Developer</h3><p class="company-line"><strong>Digwex</strong><span>Product: <b>ApeDex</b> · cryptocurrency exchange</span></p></div>
+              <p class="period">Oct 2023 — Mar 2025</p>
+            </header>
+            <ul>
+              <li>Built four Kubernetes microservices for ApeDex trading, order matching, balances, deposits, and withdrawals.</li>
+              <li>Reduced order execution time by about 30%; integrated Jito MEV-protected bundles into Solana trading flows.</li>
+              <li>Implemented two-tier referral rewards and an AI token analyzer that processed up to 200 posts per token.</li>
+            </ul>
+          </article>
+
+          <article class="role" data-cv-employer="DrumN">
+            <header class="role-header">
+              <div><h3>Backend Developer</h3><p class="company-line"><strong>DrumN</strong><span>Travel marketplace</span></p></div>
+              <p class="period">Jun 2022 — Sep 2023</p>
+            </header>
+            <ul>
+              <li>Built marketplace backend features for a catalog of 1,200+ places, 19,000+ agents, and 9,000+ services.</li>
+              <li>Integrated Google Maps and Places for location discovery and Stripe for payments, subscriptions, and webhooks.</li>
+            </ul>
+          </article>
+        </section>
+
+        <aside class="resume-sidebar">
+          <section class="side-section" aria-labelledby="skills-title">
+            <h2 id="skills-title">Technical focus</h2>
+            <div class="skill-group"><strong>Languages</strong><p>TypeScript, JavaScript, SQL, Solidity</p></div>
+            <div class="skill-group"><strong>Backend</strong><p>Node.js, NestJS, Express, REST APIs</p></div>
+            <div class="skill-group"><strong>Data & messaging</strong><p>PostgreSQL, Redis, MongoDB, ClickHouse, NATS</p></div>
+            <div class="skill-group"><strong>Platforms</strong><p>Solana, Kubernetes, Docker, React, Next.js</p></div>
+          </section>
+
+          <section class="side-section" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <div class="education"><strong>BSc, Computer Science</strong><span>2020 — 2024</span></div>
+          </section>
+
+          <section class="side-section" aria-labelledby="languages-title">
+            <h2 id="languages-title">Languages</h2>
+            <ul>
+              <li>Ukrainian — native</li>
+              <li>Russian — native</li>
+              <li>English — intermediate</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="cv-foot"><span>DK / ENGINEERING</span><span>Updated Dec 2026</span></footer>
+    </main>
+  </body>
+</html>

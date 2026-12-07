@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.artifacts/
+.magicpath-work-v2/
+.magicpath-submit-v2/
+docs/superpowers/
+.env*
+!.env.example
