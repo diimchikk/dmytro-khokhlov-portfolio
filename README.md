@@ -24,6 +24,8 @@ The public CV is generated from `public/cv.html` with `npm run cv:pdf`. The sour
 
 Pushes to `main` build the site and deploy it to GitHub Pages using the workflow in `.github/workflows/pages.yml`. The build sets the repository subpath as Vite's base URL so the site and CV PDF work on project Pages.
 
+Live site: <https://diimchikk.github.io/dmytro-khokhlov-portfolio/>
+
 ## Experience attribution
 
 Digwex is the employer and ApeDex is the cryptocurrency exchange product developed by Digwex. They appear together as one employment experience in both the portfolio and CV.
