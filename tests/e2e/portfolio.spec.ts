@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test("renders the portfolio hero and selected work", async ({ page }) => {
@@ -58,17 +60,23 @@ test("case studies support deep links, focus return, and browser history", async
   await expect(page.locator("#project-detail")).toBeVisible();
 });
 
-test("CV download is a PDF", async ({ page }) => {
+test("Download CV returns the exact original CV attachment", async ({ page }) => {
   await page.goto("./");
 
   const cvLink = page.getByRole("link", { name: "Download CV" }).first();
-  const href = await cvLink.getAttribute("href");
-  expect(href).toBeTruthy();
-  const response = await page.request.get(href!);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    cvLink.click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("Dmytro-Khokhlov-CV.pdf");
 
-  expect(response.ok()).toBeTruthy();
-  expect(response.headers()["content-type"]).toContain("application/pdf");
-  expect((await response.body()).subarray(0, 4).toString()).toBe("%PDF");
+  const downloadedPath = await download.path();
+  expect(downloadedPath).toBeTruthy();
+  const downloadedBytes = await readFile(downloadedPath!);
+  expect(downloadedBytes.subarray(0, 4).toString()).toBe("%PDF");
+  expect(createHash("sha256").update(downloadedBytes).digest("hex")).toBe(
+    "6c4b6cd9317cca5267c9afdd58051ba880cff0c55e3f31cf8186f49a8bd6d19e",
+  );
 });
 
 test("the public CV attributes ApeDex to Digwex", async ({ page }) => {

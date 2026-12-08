@@ -15,10 +15,9 @@ npm run dev
 npm test
 npm run e2e
 npm run build
-npm run cv:pdf
 ```
 
-The public CV is generated from `public/cv.html` with `npm run cv:pdf`. The source CV is not included in this repository. The public copy intentionally leaves out a personal phone number.
+The portfolio's Download CV link serves a byte-for-byte copy of the original supplied PDF. Keep `public/dmytro-khokhlov-cv.pdf` as a static asset: the optional `npm run cv:pdf` command regenerates that path from `public/cv.html`.
 
 ## Publish
 
