@@ -1,7 +1,7 @@
 import type { Locale } from "../content/portfolio";
 
 export type PaymentScenarioId = "successful-deposit" | "duplicate-webhook" | "fiat-onramp" | "withdrawal";
-export type PaymentNodeId = "provider" | "adapter" | "orchestrator" | "ledger" | "balance";
+export type PaymentNodeId = "user" | "provider" | "adapter" | "orchestrator" | "ledger" | "balance";
 export type EventStatus = "processing" | "accepted" | "queued" | "waiting" | "posted" | "ignored" | "reserved";
 export type LedgerKind = "credit" | "debit" | "reserve";
 
@@ -13,7 +13,7 @@ export interface LocalizedCopy {
 export interface PaymentStep {
   id: string;
   node: PaymentNodeId;
-  source?: string;
+  source?: LocalizedCopy;
   label: LocalizedCopy;
   detail: LocalizedCopy;
   status: EventStatus;
@@ -31,7 +31,7 @@ export interface PaymentScenario {
   id: PaymentScenarioId;
   title: LocalizedCopy;
   description: LocalizedCopy;
-  provider: string;
+  eventSource: LocalizedCopy;
   initialBalanceCents: number;
   steps: PaymentStep[];
 }
@@ -60,15 +60,23 @@ export const paymentScenarios: PaymentScenario[] = [
   {
     id: "successful-deposit",
     title: { en: "Successful deposit", uk: "Успішний депозит" },
-    description: { en: "A normalized provider event settles once.", uk: "Нормалізована подія провайдера проводить розрахунок один раз." },
-    provider: "Fireblocks",
+    description: { en: "A deposit request becomes one verified ledger credit.", uk: "Запит на депозит стає одним перевіреним зарахуванням у ledger." },
+    eventSource: { en: "Payment provider", uk: "Платіжний провайдер" },
     initialBalanceCents: 124000,
     steps: [
+      {
+        id: "deposit-initiated",
+        node: "user",
+        source: { en: "User", uk: "Користувач" },
+        label: { en: "Deposit initiated", uk: "Депозит ініційовано" },
+        detail: { en: "A deposit request enters the payment workflow.", uk: "Запит на депозит надходить до платіжного процесу." },
+        status: "processing",
+      },
       {
         id: "deposit-received",
         node: "provider",
         label: { en: "Deposit webhook received", uk: "Отримано webhook депозиту" },
-        detail: { en: "Fireblocks sends a simulated deposit event.", uk: "Fireblocks надсилає симульовану подію депозиту." },
+        detail: { en: "The payment provider sends a simulated deposit event.", uk: "Платіжний провайдер надсилає симульовану подію депозиту." },
         status: "processing",
       },
       {
@@ -112,14 +120,22 @@ export const paymentScenarios: PaymentScenario[] = [
     id: "duplicate-webhook",
     title: { en: "Duplicate webhook", uk: "Повторний webhook" },
     description: { en: "The second delivery cannot post a second credit.", uk: "Повторна доставка не створює другого зарахування." },
-    provider: "CCPayment",
+    eventSource: { en: "Payment provider", uk: "Платіжний провайдер" },
     initialBalanceCents: 124000,
     steps: [
+      {
+        id: "deposit-initiated",
+        node: "user",
+        source: { en: "User", uk: "Користувач" },
+        label: { en: "Deposit initiated", uk: "Депозит ініційовано" },
+        detail: { en: "A deposit request enters the payment workflow.", uk: "Запит на депозит надходить до платіжного процесу." },
+        status: "processing",
+      },
       {
         id: "first-webhook",
         node: "provider",
         label: { en: "First webhook received", uk: "Отримано перший webhook" },
-        detail: { en: "CCPayment delivers the simulated deposit event.", uk: "CCPayment доставляє симульовану подію депозиту." },
+        detail: { en: "The payment provider delivers the simulated deposit event.", uk: "Платіжний провайдер доставляє симульовану подію депозиту." },
         status: "processing",
       },
       {
@@ -191,14 +207,14 @@ export const paymentScenarios: PaymentScenario[] = [
     id: "fiat-onramp",
     title: { en: "Fiat-to-crypto on-ramp", uk: "Fiat-to-crypto on-ramp" },
     description: { en: "Fiat confirmation waits for a correlated crypto deposit.", uk: "Підтвердження fiat чекає на пов’язаний криптодепозит." },
-    provider: "Meld / Mesh",
+    eventSource: { en: "Payment provider", uk: "Платіжний провайдер" },
     initialBalanceCents: 124000,
     steps: [
       {
         id: "fiat-started",
         node: "provider",
         label: { en: "Fiat payment initiated", uk: "Ініційовано fiat-платіж" },
-        detail: { en: "Meld or Mesh processes the simulated fiat payment.", uk: "Meld або Mesh обробляє симульований fiat-платіж." },
+        detail: { en: "The provider processes the simulated fiat payment.", uk: "Провайдер обробляє симульований fiat-платіж." },
         status: "processing",
       },
       {
@@ -218,7 +234,7 @@ export const paymentScenarios: PaymentScenario[] = [
       {
         id: "crypto-received",
         node: "provider",
-        source: "Crypto provider",
+        source: { en: "Crypto provider", uk: "Криптопровайдер" },
         label: { en: "Crypto deposit confirmed", uk: "Криптодепозит підтверджено" },
         detail: { en: "The crypto provider reports a confirmed on-chain deposit.", uk: "Криптопровайдер повідомляє про підтверджений on-chain депозит." },
         status: "accepted",
@@ -264,13 +280,13 @@ export const paymentScenarios: PaymentScenario[] = [
     id: "withdrawal",
     title: { en: "Protected withdrawal", uk: "Захищене виведення" },
     description: { en: "OTP, reservation, payout, and duplicate protection.", uk: "OTP, резервування, виплата та захист від дублікатів." },
-    provider: "PayControl",
+    eventSource: { en: "Payout provider", uk: "Провайдер виплат" },
     initialBalanceCents: 124000,
     steps: [
       {
         id: "withdrawal-requested",
         node: "orchestrator",
-        source: "User",
+        source: { en: "User", uk: "Користувач" },
         label: { en: "Withdrawal requested", uk: "Запит на виведення створено" },
         detail: { en: "A simulated USD 180.00 withdrawal enters the workflow.", uk: "У процес надійшов симульований запит на USD 180,00." },
         status: "processing",
@@ -278,7 +294,7 @@ export const paymentScenarios: PaymentScenario[] = [
       {
         id: "otp-verified",
         node: "orchestrator",
-        source: "OTP verification",
+        source: { en: "OTP verification", uk: "Перевірка OTP" },
         label: { en: "OTP verified", uk: "OTP перевірено" },
         detail: { en: "The request is not reserved or paid before verification.", uk: "До перевірки кошти не резервуються й виплата не виконується." },
         status: "accepted",
@@ -286,7 +302,7 @@ export const paymentScenarios: PaymentScenario[] = [
       {
         id: "funds-reserved",
         node: "ledger",
-        source: "Transactional ledger",
+        source: { en: "Transactional ledger", uk: "Транзакційний ledger" },
         label: { en: "USD 180.00 reserved", uk: "Зарезервовано USD 180,00" },
         detail: { en: "Available funds decrease while the total balance remains unchanged.", uk: "Доступні кошти зменшуються, а загальний баланс не змінюється." },
         status: "reserved",
@@ -309,7 +325,7 @@ export const paymentScenarios: PaymentScenario[] = [
         id: "payout-confirmed",
         node: "provider",
         label: { en: "Provider confirms payout", uk: "Провайдер підтверджує виплату" },
-        detail: { en: "PayControl returns a simulated payout confirmation.", uk: "PayControl повертає симульоване підтвердження виплати." },
+        detail: { en: "The payout provider returns a simulated confirmation.", uk: "Провайдер виплат повертає симульоване підтвердження." },
         status: "accepted",
       },
       {
@@ -322,7 +338,7 @@ export const paymentScenarios: PaymentScenario[] = [
       {
         id: "withdrawal-settled",
         node: "ledger",
-        source: "Transactional ledger",
+        source: { en: "Transactional ledger", uk: "Транзакційний ledger" },
         label: { en: "Withdrawal settled", uk: "Виведення проведено" },
         detail: { en: "The reserved amount is debited once from the total balance.", uk: "Зарезервовану суму списано із загального балансу один раз." },
         status: "posted",
@@ -338,7 +354,7 @@ export const paymentScenarios: PaymentScenario[] = [
       {
         id: "withdrawal-balance",
         node: "balance",
-        source: "User balance",
+        source: { en: "User balance", uk: "Баланс користувача" },
         label: { en: "Balance is USD 1,060.00", uk: "Баланс становить USD 1 060,00" },
         detail: { en: "The reservation is released into the completed debit.", uk: "Резерв переходить у завершене списання." },
         status: "posted",
@@ -362,6 +378,7 @@ export const paymentScenarios: PaymentScenario[] = [
 ];
 
 export const paymentNodeLabels: Record<PaymentNodeId, LocalizedCopy> = {
+  user: { en: "User", uk: "Користувач" },
   provider: { en: "Provider", uk: "Провайдер" },
   adapter: { en: "Adapter", uk: "Адаптер" },
   orchestrator: { en: "Orchestrator", uk: "Оркестратор" },

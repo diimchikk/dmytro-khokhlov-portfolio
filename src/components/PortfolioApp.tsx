@@ -31,7 +31,7 @@ export function PortfolioApp() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = locale;
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    themeColor?.setAttribute("content", theme === "dark" ? "#111815" : "#f6f5ef");
+    themeColor?.setAttribute("content", theme === "dark" ? "#141311" : "#f4f1ea");
   }, [theme, locale]);
 
   const toggleLocale = () => {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "../content/portfolio";
+import { useViewportPlayback } from "../lib/useViewportPlayback";
 import {
   getScenarioSnapshot,
   paymentNodeLabels,
@@ -13,7 +14,7 @@ interface PaymentFlowDemoProps {
   locale: Locale;
 }
 
-const flowOrder: PaymentNodeId[] = ["provider", "adapter", "orchestrator", "ledger", "balance"];
+const flowOrder: PaymentNodeId[] = ["user", "provider", "adapter", "orchestrator", "ledger", "balance"];
 
 const labels = {
   en: {
@@ -78,10 +79,16 @@ export function PaymentFlowDemo({ locale }: PaymentFlowDemoProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const scenario = paymentScenarios.find((item) => item.id === scenarioId) ?? paymentScenarios[0];
+  const { elementRef, takeManualControl } = useViewportPlayback<HTMLElement>({
+    stepIndex,
+    stepCount: scenario.steps.length,
+    isPlaying,
+    setIsPlaying,
+  });
   const snapshot = useMemo(() => getScenarioSnapshot(scenario, stepIndex, locale), [scenario, stepIndex, locale]);
   const visitedNodes = new Set(snapshot.events.map((event) => event.node));
   const activePosition = flowOrder.indexOf(snapshot.currentNode);
-  const currentSource = snapshot.currentStep.source ?? scenario.provider;
+  const currentSource = snapshot.currentStep.source?.[locale] ?? scenario.eventSource[locale];
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -96,12 +103,14 @@ export function PaymentFlowDemo({ locale }: PaymentFlowDemoProps) {
   }, [scenario.steps.length, stepIndex]);
 
   const selectScenario = (id: PaymentScenarioId) => {
+    takeManualControl();
     setIsPlaying(false);
     setScenarioId(id);
     setStepIndex(0);
   };
 
   const playOrPause = () => {
+    takeManualControl();
     if (isPlaying) {
       setIsPlaying(false);
       return;
@@ -111,18 +120,20 @@ export function PaymentFlowDemo({ locale }: PaymentFlowDemoProps) {
   };
 
   const nextEvent = () => {
+    takeManualControl();
     setIsPlaying(false);
     setStepIndex((current) => Math.min(current + 1, scenario.steps.length - 1));
   };
 
   const replay = () => {
+    takeManualControl();
     setIsPlaying(false);
     setStepIndex(0);
     setIsPlaying(true);
   };
 
   return (
-    <section className="payment-demo" aria-label={copy.simulation}>
+    <section ref={elementRef} className="payment-demo" aria-label={copy.simulation} data-testid="payment-demo">
       <header className="payment-demo-header">
         <div>
           <p className="demo-overline"><span className="simulation-dot" />{copy.simulation}</p>
@@ -151,14 +162,14 @@ export function PaymentFlowDemo({ locale }: PaymentFlowDemoProps) {
       <div className="flow-map-wrap">
         <div className="flow-map-heading">
           <span>{copy.pipeline}</span>
-          <span className="provider-indicator">{scenario.provider}</span>
+          <span className="provider-indicator">{scenario.eventSource[locale]}</span>
         </div>
         <ol className="flow-architecture" aria-label={copy.pathLabel}>
           {flowOrder.map((node, index) => {
             const isCurrent = node === snapshot.currentNode;
             const isVisited = visitedNodes.has(node);
             const label = paymentNodeLabels[node][locale];
-            const nodeName = node === "provider" ? currentSource : label;
+            const nodeName = node === "provider" ? scenario.eventSource[locale] : label;
             return (
               <li className={"flow-node" + (isCurrent ? " is-current" : "") + (isVisited ? " is-visited" : "")} data-flow-node={node} aria-current={isCurrent ? "step" : undefined} key={node}>
                 <span className="flow-node-number">0{index + 1}</span>
@@ -174,7 +185,7 @@ export function PaymentFlowDemo({ locale }: PaymentFlowDemoProps) {
         </div>
       </div>
 
-      <div className="current-event" role="status" aria-live="polite" data-testid="current-event">
+      <div className="current-event" role="status" aria-live="polite" data-testid="current-event" data-step-index={snapshot.currentStepIndex}>
         <div className="current-event-marker" aria-hidden="true">{String(snapshot.currentStepIndex + 1).padStart(2, "0")}</div>
         <div className="current-event-copy">
           <span>{copy.currentEvent} · {currentSource}</span>

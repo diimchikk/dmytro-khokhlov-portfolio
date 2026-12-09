@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { copy } from "./portfolio";
 
 describe("portfolio shell copy", () => {
-  it("introduces the payment architecture in both supported languages", () => {
-    expect(copy.en.hero.title).toContain("payment path");
-    expect(copy.uk.hero.title).toContain("платіжний потік");
+  it("introduces the engineering approach in both supported languages", () => {
+    expect(copy.en.hero.title).toContain("Systems");
+    expect(copy.uk.hero.title).toContain("Системи");
     expect(copy.en.hero.primary).toBeTruthy();
     expect(copy.uk.hero.primary).toBeTruthy();
   });

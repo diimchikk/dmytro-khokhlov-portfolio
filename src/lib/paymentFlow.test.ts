@@ -1,17 +1,56 @@
 import { describe, expect, it } from "vitest";
 import { engineeringCases } from "../content/engineeringCases";
+import { traceStories } from "../content/interactiveStories";
 import { getScenarioSnapshot, paymentScenarios } from "./paymentFlow";
 
 describe("engineering case registry", () => {
-  it("registers the single ApeDex payment architecture case and its six providers", () => {
-    expect(engineeringCases).toHaveLength(1);
-    expect(engineeringCases[0]).toMatchObject({
-      id: "transactional-ledger",
-      product: "ApeDex",
-      company: "Digwex",
-      visualization: "payment-flow",
-    });
-    expect(engineeringCases[0].providers).toEqual(["Fireblocks", "CCPayment", "PayControl", "Skinify", "Meld", "Mesh"]);
+  it("registers the four anonymous capability stories", () => {
+    expect(engineeringCases.map((item) => item.id)).toEqual([
+      "transactional-ledger",
+      "tenant-event-pipeline",
+      "trade-execution",
+      "map-discovery",
+    ]);
+    for (const item of engineeringCases) {
+      expect(item.title.en).toBeTruthy();
+      expect(item.title.uk).toBeTruthy();
+      expect(item.capabilities).toHaveLength(4);
+      expect(item.evidence.en).toBeTruthy();
+      expect(item.evidence.uk).toBeTruthy();
+    }
+  });
+
+  it("keeps animation copy free of specific company and provider names", () => {
+    const copy = [
+      ...paymentScenarios.flatMap((scenario) => [
+        scenario.title.en,
+        scenario.description.en,
+        ...scenario.steps.flatMap((step) => [step.label.en, step.detail.en, step.source?.en ?? ""]),
+      ]),
+      ...traceStories.flatMap((story) => [
+        story.title.en,
+        story.description.en,
+        ...story.scenarios.flatMap((scenario) => [
+          scenario.title.en,
+          ...scenario.nodes.map((node) => node.en),
+          ...scenario.steps.flatMap((step) => [step.label.en, step.detail.en, ...step.facts.flatMap((fact) => [fact.label.en, fact.value.en])]),
+        ]),
+      ]),
+    ].join(" ");
+
+    for (const name of ["ApeDex", "Digwex", "Evoverse", "DrumN", "Fireblocks", "CCPayment", "PayControl", "Meld", "Mesh", "Jito"]) {
+      expect(copy).not.toContain(name);
+    }
+  });
+
+  it("includes initiation before the normalized and settled payment events", () => {
+    const scenario = paymentScenarios.find((item) => item.id === "successful-deposit")!;
+    expect(scenario.steps.map((step) => step.id).slice(0, 3)).toEqual([
+      "deposit-initiated",
+      "deposit-received",
+      "deposit-normalized",
+    ]);
+    expect(scenario.eventSource.en).toBe("Payment provider");
   });
 
   it("provides all four scenarios in English and Ukrainian", () => {
@@ -60,7 +99,7 @@ describe("payment flow snapshots", () => {
     expect(fiatConfirmed.balanceCents).toBe(scenario.initialBalanceCents);
     expect(fiatConfirmed.ledgerEntries).toHaveLength(0);
     expect(fiatConfirmed.currentStep.status).toBe("waiting");
-    expect(scenario.steps[3].source).toBe("Crypto provider");
+    expect(scenario.steps[3].source?.en).toBe("Crypto provider");
     expect(cryptoSettled.balanceCents).toBe(scenario.initialBalanceCents + 12000);
     expect(cryptoSettled.events.some((event) => event.id === "hash-correlated")).toBe(true);
   });
@@ -81,8 +120,8 @@ describe("payment flow snapshots", () => {
     expect(reserveIndex).toBeLessThan(payoutIndex);
     expect(payoutIndex).toBeLessThan(settlementIndex);
     expect(beforeOtp.reservedCents).toBe(0);
-    expect(scenario.steps[0].source).toBe("User");
-    expect(scenario.steps[1].source).toBe("OTP verification");
+    expect(scenario.steps[0].source?.en).toBe("User");
+    expect(scenario.steps[1].source?.en).toBe("OTP verification");
     expect(reserved.balanceCents).toBe(scenario.initialBalanceCents);
     expect(reserved.availableCents).toBe(scenario.initialBalanceCents - 18000);
     expect(settled.balanceCents).toBe(scenario.initialBalanceCents - 18000);

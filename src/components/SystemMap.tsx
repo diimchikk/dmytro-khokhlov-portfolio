@@ -8,18 +8,18 @@ interface SystemMapProps {
 export function SystemMap({ copy, locale }: SystemMapProps) {
   const steps = locale === "en"
     ? [
-        { index: "01", name: "Provider", note: "Six integration paths" },
-        { index: "02", name: "Adapter", note: "Normalizes each event" },
-        { index: "03", name: "Orchestrator", note: "Validates & coordinates" },
-        { index: "04", name: "Transactional ledger", note: "Commits each change" },
-        { index: "05", name: "User balance", note: "One source of truth" },
+        { index: "01", name: "Event source", note: "Retries can happen" },
+        { index: "02", name: "Normalize", note: "Align the payload" },
+        { index: "03", name: "Validate", note: "Check scope & intent" },
+        { index: "04", name: "Commit", note: "Persist one outcome" },
+        { index: "05", name: "Observe", note: "Make state visible" },
       ]
     : [
-        { index: "01", name: "Провайдер", note: "Шість шляхів інтеграції" },
-        { index: "02", name: "Адаптер", note: "Нормалізує події" },
-        { index: "03", name: "Оркестратор", note: "Перевіряє й координує" },
-        { index: "04", name: "Транзакційний ledger", note: "Фіксує кожну зміну" },
-        { index: "05", name: "Баланс користувача", note: "Єдине джерело істини" },
+        { index: "01", name: "Джерело подій", note: "Повтори можливі" },
+        { index: "02", name: "Нормалізація", note: "Узгоджує payload" },
+        { index: "03", name: "Перевірка", note: "Перевіряє межі й дані" },
+        { index: "04", name: "Commit", note: "Фіксує один результат" },
+        { index: "05", name: "Спостереження", note: "Показує стан" },
       ];
 
   return (
@@ -39,7 +39,7 @@ export function SystemMap({ copy, locale }: SystemMapProps) {
           </li>
         ))}
       </ol>
-      <div className="map-footer"><span className="signal-dot" /> {locale === "en" ? "Adapter → orchestration → atomic settlement" : "Адаптер → оркестрація → атомарний розрахунок"}</div>
+      <div className="map-footer"><span className="signal-dot" /> {locale === "en" ? "Retries in · consistent state out" : "Повторний запит на вході · узгоджений стан на виході"}</div>
     </figure>
   );
 }

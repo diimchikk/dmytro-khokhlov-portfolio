@@ -29,7 +29,6 @@ export function AboutContact({ copy }: { copy: PortfolioCopy }) {
               <a href="https://www.linkedin.com/in/dmytro-khokhlov/" target="_blank" rel="noreferrer">{copy.contact.linkedin}<span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div className="contact-index" aria-hidden="true">DK<span> / 2026</span></div>
         </div>
       </section>
     </>

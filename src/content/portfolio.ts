@@ -22,14 +22,14 @@ export interface PortfolioProject {
 }
 export interface PortfolioCopy {
   nav: { work: string; approach: string; about: string; contact: string; cv: string };
-  hero: { eyebrow: string; title: string; intro: string; years: string; primary: string; secondary: string; mapLabel: string; mapHint: string };
+  hero: { eyebrow: string; title: string; intro: string; signal: string; primary: string; secondary: string; mapLabel: string; mapHint: string };
   work: { eyebrow: string; title: string; intro: string; search: string; filters: Record<ProjectFilter, string>; count: string; emptyTitle: string; emptyBody: string; open: string; stack: string };
   detail: { close: string; problem: string; approach: string; contributions: string; outcome: string; employer: string; product: string };
   approach: { eyebrow: string; title: string; intro: string; steps: Array<{ number: string; title: string; body: string }> };
   about: { eyebrow: string; title: string; body: string; focus: string; focusItems: string[] };
   contact: { eyebrow: string; title: string; body: string; email: string; github: string; linkedin: string };
   controls: { themeLight: string; themeDark: string; language: string; menuOpen: string; menuClose: string; skip: string; themeLabel: string; navLabel: string; brandTop: string };
-  footer: { note: string; top: string };
+  footer: { top: string };
 }
 
 export const copy: Record<Locale, PortfolioCopy> = {
@@ -37,13 +37,13 @@ export const copy: Record<Locale, PortfolioCopy> = {
     nav: { work: "Work", approach: "Approach", about: "About", contact: "Contact", cv: "Download CV" },
     hero: {
       eyebrow: "Backend engineer · Fintech & event-driven systems · Vilnius / Remote",
-      title: "One payment path. One ledger behind every balance change.",
-      intro: "I build backend products where asynchronous integrations meet money movement, from normalized provider events to a ledger that owns the balance.",
-      years: "Engineering case 01 · ApeDex, a product by Digwex",
-      primary: "Explore the payment architecture",
+      title: "Systems that keep their promises.",
+      intro: "I build backend systems where payments, events, and real-time workflows need to stay consistent—even when integrations retry or services fail.",
+      signal: "Payments · event pipelines · real-time systems",
+      primary: "Explore the systems",
       secondary: "Get in touch",
-      mapLabel: "One payment path",
-      mapHint: "Six provider integrations, one consistent route to user balance.",
+      mapLabel: "A reliable event path",
+      mapHint: "Normalize · validate · deduplicate · commit · observe",
     },
     work: {
       eyebrow: "Selected work",
@@ -84,19 +84,19 @@ export const copy: Record<Locale, PortfolioCopy> = {
       linkedin: "LinkedIn",
     },
     controls: { themeLight: "Use light theme", themeDark: "Use dark theme", language: "Switch language to Ukrainian", menuOpen: "Open navigation menu", menuClose: "Close navigation menu", skip: "Skip to content", themeLabel: "Display theme", navLabel: "Primary navigation", brandTop: "Dmytro Khokhlov — top" },
-    footer: { note: "Designed and built with care in Vilnius.", top: "Back to top" },
+    footer: { top: "Back to top" },
   },
   uk: {
     nav: { work: "Проєкти", approach: "Підхід", about: "Про мене", contact: "Контакт", cv: "Завантажити CV" },
     hero: {
       eyebrow: "Backend-розробник · Fintech і подієві системи · Вільнюс / віддалено",
-      title: "Єдиний платіжний потік. Ledger для кожної зміни балансу.",
-      intro: "Створюю backend-продукти на перетині асинхронних інтеграцій і руху коштів: від нормалізованих подій провайдера до ledger, що є джерелом істини для балансу.",
-      years: "Інженерний кейс 01 · ApeDex, продукт Digwex",
-      primary: "Переглянути платіжну архітектуру",
+      title: "Системи, що виконують обіцянки.",
+      intro: "Створюю backend-системи, де платежі, події та процеси в реальному часі мають залишатися узгодженими — навіть коли інтеграції повторюють запити або сервіси дають збій.",
+      signal: "Платежі · потоки подій · системи реального часу",
+      primary: "Переглянути системи",
       secondary: "Зв’язатися зі мною",
-      mapLabel: "Єдиний платіжний потік",
-      mapHint: "Шість інтеграцій провайдерів, один спільний маршрут до балансу.",
+      mapLabel: "Надійний потік подій",
+      mapHint: "Нормалізація · перевірка · дедуплікація · запис · спостереження",
     },
     work: {
       eyebrow: "Вибрані проєкти",
@@ -137,7 +137,7 @@ export const copy: Record<Locale, PortfolioCopy> = {
       linkedin: "LinkedIn",
     },
     controls: { themeLight: "Увімкнути світлу тему", themeDark: "Увімкнути темну тему", language: "Перемкнути мову на англійську", menuOpen: "Відкрити меню навігації", menuClose: "Закрити меню навігації", skip: "Перейти до вмісту", themeLabel: "Тема оформлення", navLabel: "Основна навігація", brandTop: "Дмитро Хохлов — на початок" },
-    footer: { note: "Спроєктовано та створено у Вільнюсі.", top: "На початок" },
+    footer: { top: "На початок" },
   },
 };
 
