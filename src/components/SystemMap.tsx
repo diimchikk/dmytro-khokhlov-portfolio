@@ -8,16 +8,18 @@ interface SystemMapProps {
 export function SystemMap({ copy, locale }: SystemMapProps) {
   const steps = locale === "en"
     ? [
-        { index: "01", name: "Partner app", note: "Starts a sync" },
-        { index: "02", name: "Shared SDK", note: "Keeps clients aligned" },
-        { index: "03", name: "Event processing", note: "Deduplicates work" },
-        { index: "04", name: "Analytics & progress", note: "Makes status visible" },
+        { index: "01", name: "Provider", note: "Six integration paths" },
+        { index: "02", name: "Adapter", note: "Normalizes each event" },
+        { index: "03", name: "Orchestrator", note: "Validates & coordinates" },
+        { index: "04", name: "Transactional ledger", note: "Commits each change" },
+        { index: "05", name: "User balance", note: "One source of truth" },
       ]
     : [
-        { index: "01", name: "Застосунок партнера", note: "Запускає синхронізацію" },
-        { index: "02", name: "Спільний SDK", note: "Узгоджує клієнти" },
-        { index: "03", name: "Обробка подій", note: "Усуває дублікати" },
-        { index: "04", name: "Аналітика й прогрес", note: "Показує стан" },
+        { index: "01", name: "Провайдер", note: "Шість шляхів інтеграції" },
+        { index: "02", name: "Адаптер", note: "Нормалізує події" },
+        { index: "03", name: "Оркестратор", note: "Перевіряє й координує" },
+        { index: "04", name: "Транзакційний ledger", note: "Фіксує кожну зміну" },
+        { index: "05", name: "Баланс користувача", note: "Єдине джерело істини" },
       ];
 
   return (
@@ -37,7 +39,7 @@ export function SystemMap({ copy, locale }: SystemMapProps) {
           </li>
         ))}
       </ol>
-      <div className="map-footer"><span className="signal-dot" /> {locale === "en" ? "A resilient path, not a black box" : "Надійний потік без чорної скриньки"}</div>
+      <div className="map-footer"><span className="signal-dot" /> {locale === "en" ? "Adapter → orchestration → atomic settlement" : "Адаптер → оркестрація → атомарний розрахунок"}</div>
     </figure>
   );
 }

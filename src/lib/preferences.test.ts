@@ -11,12 +11,12 @@ function makeStorage(initial: Record<string, string> = {}): StorageLike {
 }
 
 describe("saved preferences", () => {
-  it("rejects invalid values and safely falls back to system defaults", () => {
+  it("rejects invalid values and defaults to the dark presentation", () => {
     const storage = makeStorage({ "portfolio-theme": "neon", "portfolio-locale": "ru" });
 
-    expect(readSavedTheme(storage)).toBe("system");
+    expect(readSavedTheme(storage)).toBe("dark");
     expect(readSavedLocale(storage)).toBe("en");
-    expect(resolveTheme(readSavedTheme(storage), "dark")).toBe("dark");
+    expect(resolveTheme(readSavedTheme(storage), "light")).toBe("dark");
   });
 
   it("tolerates storage APIs that throw", () => {
@@ -25,7 +25,7 @@ describe("saved preferences", () => {
       setItem: () => { throw new Error("storage disabled"); },
     };
 
-    expect(readSavedTheme(storage)).toBe("system");
+    expect(readSavedTheme(storage)).toBe("dark");
     expect(readSavedLocale(storage)).toBe("en");
   });
 });

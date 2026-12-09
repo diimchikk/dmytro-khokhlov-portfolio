@@ -36,14 +36,14 @@ export const copy: Record<Locale, PortfolioCopy> = {
   en: {
     nav: { work: "Work", approach: "Approach", about: "About", contact: "Contact", cv: "Download CV" },
     hero: {
-      eyebrow: "Backend & full-stack engineer · Vilnius / Remote",
-      title: "Systems that move money, markets, and real-time data.",
-      intro: "I build dependable backend products for fintech, blockchain, and SaaS teams — from payment flows and exchange services to the tools that make distributed work observable.",
-      years: "4.5+ years building and shipping software",
-      primary: "Explore selected work",
+      eyebrow: "Backend engineer · Fintech & event-driven systems · Vilnius / Remote",
+      title: "One payment path. One ledger behind every balance change.",
+      intro: "I build backend products where asynchronous integrations meet money movement, from normalized provider events to a ledger that owns the balance.",
+      years: "Engineering case 01 · ApeDex, a product by Digwex",
+      primary: "Explore the payment architecture",
       secondary: "Get in touch",
-      mapLabel: "From a partner action to visible progress",
-      mapHint: "A simplified, public-safe view of a synchronization flow.",
+      mapLabel: "One payment path",
+      mapHint: "Six provider integrations, one consistent route to user balance.",
     },
     work: {
       eyebrow: "Selected work",
@@ -89,14 +89,14 @@ export const copy: Record<Locale, PortfolioCopy> = {
   uk: {
     nav: { work: "Проєкти", approach: "Підхід", about: "Про мене", contact: "Контакт", cv: "Завантажити CV" },
     hero: {
-      eyebrow: "Backend та full-stack розробник · Вільнюс / віддалено",
-      title: "Системи для платежів, ринків і даних у реальному часі.",
-      intro: "Створюю надійні backend-продукти для fintech, blockchain та SaaS-команд: від платіжних потоків і біржових сервісів до інструментів спостереження за розподіленими системами.",
-      years: "Понад 4,5 року розробки програмного забезпечення",
-      primary: "Переглянути вибрані проєкти",
+      eyebrow: "Backend-розробник · Fintech і подієві системи · Вільнюс / віддалено",
+      title: "Єдиний платіжний потік. Ledger для кожної зміни балансу.",
+      intro: "Створюю backend-продукти на перетині асинхронних інтеграцій і руху коштів: від нормалізованих подій провайдера до ledger, що є джерелом істини для балансу.",
+      years: "Інженерний кейс 01 · ApeDex, продукт Digwex",
+      primary: "Переглянути платіжну архітектуру",
       secondary: "Зв’язатися зі мною",
-      mapLabel: "Від дії партнера до видимого прогресу",
-      mapHint: "Спрощена схема синхронізації без внутрішніх деталей.",
+      mapLabel: "Єдиний платіжний потік",
+      mapHint: "Шість інтеграцій провайдерів, один спільний маршрут до балансу.",
     },
     work: {
       eyebrow: "Вибрані проєкти",

@@ -1,23 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { projects } from "./portfolio";
+import { copy } from "./portfolio";
 
-describe("portfolio project content", () => {
-  it("attributes the ApeDex exchange work to Digwex in one project entry", () => {
-    const apedexEntries = projects.filter((project) => project.product === "ApeDex");
-
-    expect(apedexEntries).toHaveLength(1);
-    expect(apedexEntries[0]?.employer).toBe("Digwex");
+describe("portfolio shell copy", () => {
+  it("introduces the payment architecture in both supported languages", () => {
+    expect(copy.en.hero.title).toContain("payment path");
+    expect(copy.uk.hero.title).toContain("платіжний потік");
+    expect(copy.en.hero.primary).toBeTruthy();
+    expect(copy.uk.hero.primary).toBeTruthy();
   });
 
-  it("provides English and Ukrainian copy for every project", () => {
-    expect(projects.length).toBeGreaterThanOrEqual(4);
-    for (const project of projects) {
-      expect(project.title.en).toBeTruthy();
-      expect(project.title.uk).toBeTruthy();
-      expect(project.summary.en).toBeTruthy();
-      expect(project.summary.uk).toBeTruthy();
-      expect(project.details.en.outcome).toBeTruthy();
-      expect(project.details.uk.outcome).toBeTruthy();
+  it("keeps navigation and the engineering approach available in both languages", () => {
+    for (const locale of ["en", "uk"] as const) {
+      expect(copy[locale].nav.work).toBeTruthy();
+      expect(copy[locale].nav.approach).toBeTruthy();
+      expect(copy[locale].nav.about).toBeTruthy();
+      expect(copy[locale].nav.contact).toBeTruthy();
+      expect(copy[locale].approach.steps).toHaveLength(3);
     }
   });
 });

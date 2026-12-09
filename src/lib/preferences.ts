@@ -31,7 +31,7 @@ function write(storage: StorageLike | undefined, key: string, value: string): vo
 
 export function readSavedTheme(storage?: StorageLike): ThemePreference {
   const value = read(storage, "portfolio-theme");
-  return value === "light" || value === "dark" || value === "system" ? value : "system";
+  return value === "light" || value === "dark" || value === "system" ? value : "dark";
 }
 
 export function readSavedLocale(storage?: StorageLike): Locale {

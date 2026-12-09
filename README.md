@@ -1,6 +1,8 @@
 # Dmytro Khokhlov — Engineering Portfolio
 
-A bilingual (English/Ukrainian), responsive portfolio for selected backend and full-stack engineering work. The site includes searchable project case studies, light/dark themes, and a downloadable one-page CV.
+A responsive, bilingual (English/Ukrainian) engineering portfolio built around a modular case registry. Its first case presents ApeDex, a product developed by Digwex, through an interactive simulation of payment orchestration and a transactional ledger.
+
+The simulation covers successful deposits, duplicate webhook protection, asynchronous fiat-to-crypto settlement, and protected withdrawals. Every event and amount is simulated; the portfolio does not connect to payment providers.
 
 ## Run locally
 
@@ -15,13 +17,15 @@ npm run dev
 npm test
 npm run e2e
 npm run build
+npm run build:pages
+npm run e2e:pages
 ```
 
 The portfolio's Download CV link serves a byte-for-byte copy of the original supplied PDF. Keep `public/dmytro-khokhlov-cv.pdf` as a static asset: the optional `npm run cv:pdf` command regenerates that path from `public/cv.html`.
 
 ## Publish
 
-Pushes to `main` build the site and deploy it to GitHub Pages using the workflow in `.github/workflows/pages.yml`. The build sets the repository subpath as Vite's base URL so the site and CV PDF work on project Pages.
+The GitHub Pages workflow runs on pushes to main. It sets the repository subpath as Vite's base URL so the site and original CV PDF work on project Pages.
 
 Live site: [Dmytro Khokhlov — Engineering Portfolio](https://diimchikk.github.io/dmytro-khokhlov-portfolio/)
 
